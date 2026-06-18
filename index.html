@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>VOXLPETS — Raise Your AI Pet in a Voxel World</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+<link rel="canonical" href="https://voxlpets.xyz/" />
+<meta name="description" content="Pick an 8-bit voxel pet, give it a persona & tasks, chat with it, then explore a voxel city and battle other pets. $VOXL." />
+
+<!-- ===== Open Graph / social share card (live domain: voxlpets.xyz) ===== -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VOXLPETS" />
+<meta property="og:title" content="VOXLPETS — Raise Your AI Pet in a Voxel World" />
+<meta property="og:description" content="Pick an 8-bit voxel pet, give it a persona & tasks, chat with it, then explore a voxel city and battle other pets. $VOXL." />
+<meta property="og:url" content="https://voxlpets.xyz/" />
+<meta property="og:image" content="https://voxlpets.xyz/assets/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="VOXLPETS — Raise Your AI Pet in a Voxel World" />
+
+<!-- ===== Twitter / X card ===== -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@voxlpets" />
+<meta name="twitter:title" content="VOXLPETS — Raise Your AI Pet in a Voxel World" />
+<meta name="twitter:description" content="Pick an 8-bit voxel pet, give it a persona & tasks, chat & battle in a voxel world. $VOXL." />
+<meta name="twitter:image" content="https://voxlpets.xyz/assets/og-image.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Jersey+25&family=Press+Start+2P&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/style.css?v=4" />
+</head>
+<body>
+<!-- rainbow edge -->
+<div class="edge-rainbow"></div>
+
+<!-- ===================== HEADER ===================== -->
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a href="#" class="logo"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="8" y="2.5" width="3.4" height="6" rx="1.4" fill="#ff3d9a"/><rect x="20.6" y="2.5" width="3.4" height="6" rx="1.4" fill="#ff3d9a"/><path d="M16 5 L28 11 L16 17 L4 11 Z" fill="#c084fc"/><path d="M4 11 L16 17 L16 29 L4 23 Z" fill="#7c3aed"/><path d="M28 11 L16 17 L16 29 L28 23 Z" fill="#a855f7"/><circle cx="20" cy="21" r="1.7" fill="#fff"/><circle cx="24" cy="19.2" r="1.7" fill="#fff"/><circle cx="20.4" cy="21.3" r=".8" fill="#1a1030"/><circle cx="24.4" cy="19.5" r=".8" fill="#1a1030"/><circle cx="9.8" cy="18.5" r="1.1" fill="#39ff14"/></svg><span class="logo-accent">VOXL</span>PETS<span class="dot">.</span></a>
+    <nav class="nav">
+      <a href="#collections">Pets</a>
+      <a href="#creator">Create</a>
+      <a href="world.html">World</a>
+      <a href="#token">Token</a>
+      <a href="#roadmap">Roadmap</a>
+    </nav>
+    <div class="ca-badge" id="navCaWrap">
+      <span class="ca-text">CA : TBA</span>
+      <button type="button" class="ca-mini" id="navCa" data-ca="COMINGSOON" title="Copy contract address">&#9106;</button>
+    </div>
+  </div>
+  <div class="header-rule"></div>
+</header>
+
+<main>
+  <!-- ===================== HERO ===================== -->
+  <section class="hero wrap">
+    <div class="hero-left">
+      <span class="hero-badge"><span class="blip"></span> AI COMPANION &middot; LIVE VOXEL WORLD</span>
+      <h1 class="hero-title">
+        RAISE YOUR<br /><span class="grad">AI PET<span class="dot">.</span></span>
+      </h1>
+      <p class="hero-sub">
+        Pick your 8-bit pet, give it a <span class="hl">name, persona &amp; tasks</span>, then
+        <span class="hl">chat with it</span>. Step into its voxel world and
+        <span class="hl">explore + run missions together</span>. Not just a picture &mdash;
+        an AI companion that's truly alive.
+      </p>
+
+      <ol class="hero-steps">
+        <li><b>01</b> PICK <span>choose a pet</span></li>
+        <li><b>02</b> PERSONALIZE <span>name &amp; persona</span></li>
+        <li><b>03</b> CHAT <span>talk to AI</span></li>
+        <li><b>04</b> EXPLORE <span>voxel world</span></li>
+      </ol>
+
+      <div class="hero-cta">
+        <a href="#creator" class="btn btn-primary">
+          <span class="arrow">&#10142;</span> CREATE YOUR PET
+        </a>
+        <a href="world.html" class="btn btn-ghost">
+          <span class="join-ic">&#9658;</span> ENTER WORLD
+        </a>
+      </div>
+
+      <div class="hero-feats">
+        <span>&#129504; Custom Persona</span>
+        <span>&#128172; Live Chat</span>
+        <span>&#127918; Voxel World</span>
+        <span>&#9876; Co-op Missions</span>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="hero-stage">
+        <span class="stage-corner tl"></span><span class="stage-corner tr"></span>
+        <span class="stage-corner bl"></span><span class="stage-corner br"></span>
+        <canvas id="heroPet" width="420" height="420"></canvas>
+        <div class="hero-nameplate">
+          <span class="np-name" id="heroName">SHEEP</span>
+          <span class="np-sub">LVL 7 &middot; ONLINE</span>
+        </div>
+        <div class="hero-orbit"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TOP COLLECTIONS (6 PRODUK) ===================== -->
+  <section class="collections wrap" id="collections">
+    <h2 class="section-label"><span class="ic">&#128200;</span> CHOOSE YOUR COMPANION</h2>
+
+    <div class="grid">
+      <!-- CARD 1 -->
+      <article class="card">
+        <div class="card-img"><canvas class="pet-card-canvas" width="280" height="220" data-pet="LION"></canvas></div>
+        <div class="card-rule"></div>
+        <h3 class="card-name">Lion Alex</h3>
+        <div class="card-meta">
+          <span class="price">&#9830; 10.00</span>
+          <span class="likes">&#9825; 200</span>
+        </div>
+      </article>
+
+      <!-- CARD 2 -->
+      <article class="card">
+        <div class="card-img"><canvas class="pet-card-canvas" width="280" height="220" data-pet="PENGUIN"></canvas></div>
+        <div class="card-rule"></div>
+        <h3 class="card-name">Penguin Kovalski</h3>
+        <div class="card-meta">
+          <span class="price">&#9830; 5.00</span>
+          <span class="likes">&#9825; 196</span>
+        </div>
+      </article>
+
+      <!-- CARD 3 -->
+      <article class="card">
+        <div class="card-img"><canvas class="pet-card-canvas" width="280" height="220" data-pet="TURTLE"></canvas></div>
+        <div class="card-rule"></div>
+        <h3 class="card-name">Turtle Crush</h3>
+        <div class="card-meta">
+          <span class="price">&#9830; 12.00</span>
+          <span class="likes">&#9825; 190</span>
+        </div>
+      </article>
+
+      <!-- CARD 4 -->
+      <article class="card">
+        <div class="card-img"><canvas class="pet-card-canvas" width="280" height="220" data-pet="CAT"></canvas></div>
+        <div class="card-rule"></div>
+        <h3 class="card-name">Cat Milo</h3>
+        <div class="card-meta">
+          <span class="price">&#9830; 8.50</span>
+          <span class="likes">&#9825; 182</span>
+        </div>
+      </article>
+
+      <!-- CARD 5 -->
+      <article class="card">
+        <div class="card-img"><canvas class="pet-card-canvas" width="280" height="220" data-pet="FOX"></canvas></div>
+        <div class="card-rule"></div>
+        <h3 class="card-name">Fox Rusty</h3>
+        <div class="card-meta">
+          <span class="price">&#9830; 9.20</span>
+          <span class="likes">&#9825; 177</span>
+        </div>
+      </article>
+
+      <!-- CARD 6 -->
+      <article class="card">
+        <div class="card-img"><canvas class="pet-card-canvas" width="280" height="220" data-pet="CHICKEN"></canvas></div>
+        <div class="card-rule"></div>
+        <h3 class="card-name">Chicken Nugget</h3>
+        <div class="card-meta">
+          <span class="price">&#9830; 6.00</span>
+          <span class="likes">&#9825; 165</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===================== PET CREATOR (8-BIT ANIMASI) ===================== -->
+  <section class="creator wrap" id="creator">
+    <h2 class="section-label"><span class="ic">&#9874;</span> CREATE YOUR PET</h2>
+    <p class="creator-intro">Build your AI companion: enter your owner name, pick a form &amp; color, give it a name &amp; persona, then set its tasks. Connect your Phantom wallet and step into its voxel world &mdash; run missions, battle, and shop for accessories.</p>
+
+    <div class="creator-box">
+      <!-- stage / live preview -->
+      <div class="stage">
+        <canvas id="petCanvas" width="320" height="320"></canvas>
+        <div class="stage-label" id="previewTag">SHEEP</div>
+      </div>
+
+      <!-- config form -->
+      <div class="controls">
+        <div class="ctrl-group">
+          <label class="ctrl-label">YOUR NAME &mdash; the pet owner</label>
+          <input class="field" id="inOwner" maxlength="20" placeholder="e.g. Alex" value="" />
+        </div>
+        <div class="ctrl-row">
+          <div class="ctrl-group grow">
+            <label class="ctrl-label">PET NAME</label>
+            <input class="field" id="inName" maxlength="16" placeholder="e.g. Pixel" value="Pixel" />
+          </div>
+          <div class="ctrl-group grow">
+            <label class="ctrl-label">NICKNAME</label>
+            <input class="field" id="inNick" maxlength="16" placeholder="e.g. Pix" value="Pix" />
+          </div>
+        </div>
+
+        <div class="ctrl-group">
+          <label class="ctrl-label">ANIMAL</label>
+          <div class="chip-row" id="petChips"></div>
+        </div>
+
+        <div class="ctrl-group">
+          <label class="ctrl-label">COLOR</label>
+          <div class="swatch-row" id="colorSwatches"></div>
+        </div>
+
+        <div class="ctrl-group">
+          <label class="ctrl-label">PERSONA</label>
+          <div class="chip-row" id="personaChips"></div>
+          <textarea class="field area" id="inPersona" rows="2" placeholder="Describe your pet's personality...">Cheerful, loves to cheer you on, and great at ideas.</textarea>
+        </div>
+
+        <div class="ctrl-group">
+          <label class="ctrl-label">TASKS &mdash; what your pet can help with</label>
+          <div class="chip-row" id="taskChips"></div>
+        </div>
+
+        <div class="ctrl-group">
+          <label class="ctrl-label">IDLE VIBE</label>
+          <div class="chip-row" id="vibeChips"></div>
+        </div>
+
+        <div class="wallet-row">
+          <button class="btn btn-wallet sm" id="btnWallet" type="button"><span class="ph">&#128123;</span> CONNECT PHANTOM</button>
+          <span class="wallet-status" id="walletStatus">Connect your Phantom wallet to enter the world.</span>
+        </div>
+
+        <div class="ctrl-actions">
+          <button class="btn btn-primary sm" id="btnEnter" disabled><span class="arrow">&#9658;</span> SAVE &amp; ENTER WORLD</button>
+          <button class="btn btn-ghost sm" id="btnRandom"><span class="arrow">&#10227;</span> RANDOMIZE</button>
+          <button class="btn btn-ghost sm" id="btnDownload">&#11015; PNG</button>
+        </div>
+
+        <div class="creator-readout">
+          <span>OWNER: <b id="roOwner">&mdash;</b></span>
+          <span>COMPANION: <b id="roName">PIXEL</b></span>
+          <span>PERSONA: <b id="roPersona">CHEERFUL</b></span>
+          <span>TASKS: <b id="roTasks">0</b></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ABOUT ===================== -->
+  <section class="about wrap" id="about">
+    <h2 class="section-label"><span class="ic">&#9733;</span> HOW IT WORKS</h2>
+    <div class="about-grid">
+      <div class="about-cell">
+        <span class="big-num">01</span>
+        <h4 class="ac-title">ADOPT &amp; CONFIG</h4>
+        <p>Pick a voxel pet, give it a name, nickname, persona, and the list of tasks it's allowed to do.</p>
+      </div>
+      <div class="about-cell">
+        <span class="big-num">02</span>
+        <h4 class="ac-title">CHAT &amp; BOND</h4>
+        <p>Chat with your AI pet. It replies in-character to its persona and remembers the tasks you set.</p>
+      </div>
+      <div class="about-cell">
+        <span class="big-num">03</span>
+        <h4 class="ac-title">EXPLORE WORLD</h4>
+        <p>Enter the voxel world: control your avatar, your pet follows, clear missions together for XP &amp; coins.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ROADMAP ===================== -->
+  <section class="roadmap wrap" id="roadmap">
+    <h2 class="section-label"><span class="ic">&#128506;</span> ROADMAP</h2>
+    <div class="rm-track">
+      <div class="rm-step done">
+        <span class="rm-dot"></span>
+        <h4>PHASE 1</h4>
+        <p>Voxel pet creator + persona &amp; task config.</p>
+      </div>
+      <div class="rm-step done">
+        <span class="rm-dot"></span>
+        <h4>PHASE 2</h4>
+        <p>Voxel city world + co-op missions &amp; pet battles.</p>
+      </div>
+      <div class="rm-step">
+        <span class="rm-dot"></span>
+        <h4>PHASE 3</h4>
+        <p>Real AI chat (Claude) &amp; long-term memory.</p>
+      </div>
+      <div class="rm-step">
+        <span class="rm-dot"></span>
+        <h4>PHASE 4</h4>
+        <p>Multiplayer: bring friends &amp; their pets to one world.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TOKEN ===================== -->
+  <section class="token wrap" id="token">
+    <h2 class="section-label"><span class="ic">&#9830;</span> $VOXL TOKEN</h2>
+    <div class="token-box">
+      <div class="tok-left">
+        <div class="tok-ticker">$VOXL</div>
+        <p class="tok-desc">
+          The <b>$VOXL</b> token powers the VOXLPETS economy &mdash; adopt pets, enter
+          battles, and trade in-world items. Earn $VOXL by completing missions and
+          winning pet battles with your companion.
+        </p>
+        <div class="tok-stats">
+          <div><b>1B</b><span>SUPPLY</span></div>
+          <div><b>0%</b><span>TAX</span></div>
+          <div><b>LP</b><span>BURNED</span></div>
+        </div>
+        <div class="tok-ca">
+          <span class="ca-label">CONTRACT ADDRESS (CA)</span>
+          <div class="ca-row">
+            <code id="caText">COMINGSOON</code>
+            <button class="ca-copy" id="caCopy">COPY</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="tok-right">
+        <div class="tok-launch-label"><span class="blip"></span> LAUNCH IN</div>
+        <div class="countdown" id="countdown">
+          <div><b id="cdD">00</b><span>DAYS</span></div>
+          <div><b id="cdH">00</b><span>HRS</span></div>
+          <div><b id="cdM">00</b><span>MIN</span></div>
+          <div><b id="cdS">00</b><span>SEC</span></div>
+        </div>
+        <div class="tok-date">&#128197; JUN 18, 2026 &middot; 5:00 PM UTC</div>
+        <div class="tok-chain">&#9889; FAIR LAUNCH &middot; NETWORK TBA</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <a href="#" class="logo"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="8" y="2.5" width="3.4" height="6" rx="1.4" fill="#ff3d9a"/><rect x="20.6" y="2.5" width="3.4" height="6" rx="1.4" fill="#ff3d9a"/><path d="M16 5 L28 11 L16 17 L4 11 Z" fill="#c084fc"/><path d="M4 11 L16 17 L16 29 L4 23 Z" fill="#7c3aed"/><path d="M28 11 L16 17 L16 29 L28 23 Z" fill="#a855f7"/><circle cx="20" cy="21" r="1.7" fill="#fff"/><circle cx="24" cy="19.2" r="1.7" fill="#fff"/><circle cx="20.4" cy="21.3" r=".8" fill="#1a1030"/><circle cx="24.4" cy="19.5" r=".8" fill="#1a1030"/><circle cx="9.8" cy="18.5" r="1.1" fill="#39ff14"/></svg><span class="logo-accent">VOXL</span>PETS<span class="dot">.</span></a>
+    <nav class="foot-nav">
+      <a href="#about">About</a><a href="#collections">Pets</a>
+      <a href="#creator">Creator</a><a href="#token">Token</a>
+    </nav>
+    <div class="socials">
+      <a class="soc" href="https://t.me/voxelpets" target="_blank" rel="noopener" aria-label="Telegram">
+        <svg class="soc-ic" viewBox="0 0 24 24" fill="currentColor"><path d="M21.94 4.56c.27-1.12-.42-1.63-1.15-1.3L3.82 9.42c-1.09.44-1.08 1.05-.2 1.3l4.1 1.28 9.5-5.99c.45-.27.86-.12.52.19l-7.68 6.92-.3 4.39c.43 0 .62-.19.85-.42l1.99-1.93 4.13 3.05c.76.42 1.31.2 1.5-.71l2.71-12.83z"/></svg>
+        TELEGRAM
+      </a>
+      <a class="soc" href="https://x.com/voxlpets" target="_blank" rel="noopener" aria-label="X (Twitter)">
+        <svg class="soc-ic" viewBox="0 0 24 24" fill="currentColor"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.66l-5.21-6.82-5.97 6.82H1.68l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64z"/></svg>
+        X.COM
+      </a>
+      <a class="soc" href="https://github.com/voxlpets/voxelonpets" target="_blank" rel="noopener" aria-label="GitHub">
+        <svg class="soc-ic" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.67 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.15 1.17a10.9 10.9 0 0 1 5.74 0c2.19-1.48 3.15-1.17 3.15-1.17.62 1.58.23 2.75.11 3.04.74.8 1.18 1.82 1.18 3.07 0 4.4-2.69 5.37-5.25 5.66.41.35.78 1.04.78 2.1 0 1.52-.01 2.74-.01 3.11 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5z"/></svg>
+        GITHUB
+      </a>
+    </div>
+    <p class="copy">&copy; 2026 VOXLPETS &mdash; assembled by code, not one pet is the same.</p>
+  </div>
+</footer>
+
+<script src="assets/pets.js?v=4"></script>
+</body>
+</html>

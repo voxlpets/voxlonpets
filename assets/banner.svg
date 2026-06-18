@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-label="VOXLPETS banner">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#120b22"/><stop offset="1" stop-color="#0a0714"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.78" cy="0.2" r="0.6">
+      <stop offset="0" stop-color="#a855f7" stop-opacity="0.35"/><stop offset="1" stop-color="#a855f7" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="title" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#c084fc"/><stop offset="0.55" stop-color="#a855f7"/><stop offset="1" stop-color="#ff3d9a"/>
+    </linearGradient>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&amp;display=swap');
+      .t{font-family:'Press Start 2P','Courier New',monospace}
+    </style>
+  </defs>
+
+  <rect width="1200" height="420" fill="url(#bg)"/>
+  <rect width="1200" height="420" fill="url(#glow)"/>
+  <rect x="0" y="0" width="6" height="420" fill="#39ff14"/>
+
+  <!-- ===== left: text ===== -->
+  <text x="70" y="150" class="t" font-size="58" fill="url(#title)">VOXLPETS</text>
+  <text x="74" y="150" class="t" font-size="58" fill="#ff3d9a" opacity="0.0">.</text>
+  <text x="72" y="196" class="t" font-size="15" fill="#b6a7dd">RAISE YOUR AI PET IN A VOXEL WORLD</text>
+
+  <!-- chips -->
+  <g class="t" font-size="13">
+    <rect x="72" y="232" width="118" height="40" fill="#39ff14"/>
+    <text x="92" y="258" fill="#08110a">$VOXL</text>
+    <rect x="202" y="232" width="270" height="40" fill="none" stroke="#a855f7" stroke-width="2"/>
+    <text x="220" y="258" fill="#c084fc">CA : COMINGSOON</text>
+  </g>
+  <text x="74" y="316" class="t" font-size="12" fill="#b6a7dd">LAUNCH &#183; JUN 18, 2026 &#183; 5:00 PM UTC</text>
+  <g class="t" font-size="11" fill="#7c3aed">
+    <text x="74" y="356">ADOPT</text><text x="200" y="356">PERSONALIZE</text><text x="430" y="356">CHAT</text><text x="540" y="356">EXPLORE</text>
+  </g>
+
+  <!-- ===== right: hero voxel pet + floating cubes ===== -->
+  <g transform="translate(840,70) scale(7.2)">
+    <rect x="8" y="2.5" width="3.4" height="6" rx="1.4" fill="#ff3d9a"/>
+    <rect x="20.6" y="2.5" width="3.4" height="6" rx="1.4" fill="#ff3d9a"/>
+    <path d="M16 5 L28 11 L16 17 L4 11 Z" fill="#c084fc"/>
+    <path d="M4 11 L16 17 L16 29 L4 23 Z" fill="#7c3aed"/>
+    <path d="M28 11 L16 17 L16 29 L28 23 Z" fill="#a855f7"/>
+    <circle cx="20" cy="21" r="1.7" fill="#fff"/>
+    <circle cx="24" cy="19.2" r="1.7" fill="#fff"/>
+    <circle cx="20.4" cy="21.3" r=".8" fill="#1a1030"/>
+    <circle cx="24.4" cy="19.5" r=".8" fill="#1a1030"/>
+    <circle cx="9.8" cy="18.5" r="1.1" fill="#39ff14"/>
+  </g>
+
+  <!-- floating cubes -->
+  <g opacity="0.9">
+    <polygon points="770,120 800,135 770,150 740,135" fill="#c084fc"/>
+    <polygon points="740,135 770,150 770,180 740,165" fill="#7c3aed"/>
+    <polygon points="800,135 770,150 770,180 800,165" fill="#a855f7"/>
+  </g>
+  <g opacity="0.9">
+    <polygon points="1110,150 1134,162 1110,174 1086,162" fill="#ff79c6"/>
+    <polygon points="1086,162 1110,174 1110,198 1086,186" fill="#d12d80"/>
+    <polygon points="1134,162 1110,174 1110,198 1134,186" fill="#ff3d9a"/>
+  </g>
+  <g opacity="0.9">
+    <polygon points="1130,300 1150,310 1130,320 1110,310" fill="#9bffb0"/>
+    <polygon points="1110,310 1130,320 1130,340 1110,330" fill="#1f9e3a"/>
+    <polygon points="1150,310 1130,320 1130,340 1150,330" fill="#39ff14"/>
+  </g>
+</svg>

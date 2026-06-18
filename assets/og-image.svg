@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="VOXLPETS">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#160c2a"/><stop offset="1" stop-color="#0a0714"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.72" cy="0.28" r="0.7">
+      <stop offset="0" stop-color="#a855f7" stop-opacity="0.40"/><stop offset="1" stop-color="#a855f7" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="title" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#c084fc"/><stop offset="0.55" stop-color="#a855f7"/><stop offset="1" stop-color="#ff3d9a"/>
+    </linearGradient>
+    <style>@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&amp;display=swap');.t{font-family:'Press Start 2P','Courier New',monospace}</style>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <rect x="0" y="0" width="8" height="630" fill="#39ff14"/>
+
+  <!-- small logo mark + kicker -->
+  <g transform="translate(78,70) scale(1.7)">
+    <rect x="8" y="2.5" width="3.4" height="6" rx="1.4" fill="#ff3d9a"/><rect x="20.6" y="2.5" width="3.4" height="6" rx="1.4" fill="#ff3d9a"/>
+    <path d="M16 5 L28 11 L16 17 L4 11 Z" fill="#c084fc"/><path d="M4 11 L16 17 L16 29 L4 23 Z" fill="#7c3aed"/><path d="M28 11 L16 17 L16 29 L28 23 Z" fill="#a855f7"/>
+    <circle cx="20" cy="21" r="1.7" fill="#fff"/><circle cx="24" cy="19.2" r="1.7" fill="#fff"/><circle cx="20.4" cy="21.3" r=".8" fill="#1a1030"/><circle cx="24.4" cy="19.5" r=".8" fill="#1a1030"/><circle cx="9.8" cy="18.5" r="1.1" fill="#39ff14"/>
+  </g>
+  <text x="140" y="98" class="t" font-size="14" fill="#c084fc">AI COMPANION &#183; LIVE VOXEL WORLD</text>
+
+  <!-- title -->
+  <text x="76" y="250" class="t" font-size="84" fill="url(#title)">VOXLPETS</text>
+  <text x="80" y="312" class="t" font-size="22" fill="#e7defb">RAISE YOUR AI PET</text>
+  <text x="80" y="356" class="t" font-size="16" fill="#b6a7dd">Pick a voxel pet &#183; give it a persona &#183; chat</text>
+  <text x="80" y="386" class="t" font-size="16" fill="#b6a7dd">&amp; battle in a voxel world.</text>
+
+  <!-- chips -->
+  <g class="t" font-size="18">
+    <rect x="80" y="430" width="156" height="52" fill="#39ff14"/>
+    <text x="106" y="464" fill="#08110a">$VOXL</text>
+    <rect x="252" y="430" width="350" height="52" fill="none" stroke="#a855f7" stroke-width="2"/>
+    <text x="276" y="464" fill="#c084fc">CA : COMINGSOON</text>
+  </g>
+  <text x="82" y="530" class="t" font-size="15" fill="#ff3d9a">LAUNCH &#183; JUN 18, 2026 &#183; 5:00 PM UTC</text>
+  <text x="82" y="566" class="t" font-size="13" fill="#7c3aed">x.com/voxlpets</text>
+
+  <!-- hero voxel pet -->
+  <g transform="translate(820,150) scale(11.5)">
+    <rect x="8" y="2.5" width="3.4" height="6" rx="1.4" fill="#ff3d9a"/><rect x="20.6" y="2.5" width="3.4" height="6" rx="1.4" fill="#ff3d9a"/>
+    <path d="M16 5 L28 11 L16 17 L4 11 Z" fill="#c084fc"/><path d="M4 11 L16 17 L16 29 L4 23 Z" fill="#7c3aed"/><path d="M28 11 L16 17 L16 29 L28 23 Z" fill="#a855f7"/>
+    <circle cx="20" cy="21" r="1.7" fill="#fff"/><circle cx="24" cy="19.2" r="1.7" fill="#fff"/><circle cx="20.4" cy="21.3" r=".8" fill="#1a1030"/><circle cx="24.4" cy="19.5" r=".8" fill="#1a1030"/><circle cx="9.8" cy="18.5" r="1.1" fill="#39ff14"/>
+  </g>
+  <!-- floating cubes -->
+  <g opacity="0.9">
+    <polygon points="760,180 788,194 760,208 732,194" fill="#c084fc"/><polygon points="732,194 760,208 760,236 732,222" fill="#7c3aed"/><polygon points="788,194 760,208 760,236 788,222" fill="#a855f7"/>
+  </g>
+  <g opacity="0.9">
+    <polygon points="1120,250 1144,262 1120,274 1096,262" fill="#ff79c6"/><polygon points="1096,262 1120,274 1120,298 1096,286" fill="#d12d80"/><polygon points="1144,262 1120,274 1120,298 1144,286" fill="#ff3d9a"/>
+  </g>
+  <g opacity="0.9">
+    <polygon points="1120,470 1140,480 1120,490 1100,480" fill="#9bffb0"/><polygon points="1100,480 1120,490 1120,510 1100,500" fill="#1f9e3a"/><polygon points="1140,480 1120,490 1120,510 1140,500" fill="#39ff14"/>
+  </g>
+</svg>

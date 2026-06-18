@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 110" width="420" height="110" role="img" aria-label="VOXLPETS logo">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&amp;display=swap');
+    .wm{font-family:'Press Start 2P','Courier New',monospace;font-size:30px;font-weight:700}
+    .tk{font-family:'Press Start 2P','Courier New',monospace;font-size:11px}
+  </style>
+
+  <!-- voxel-pet mark -->
+  <g transform="translate(10,16) scale(2.4)">
+    <rect x="8" y="2.5" width="3.4" height="6" rx="1.4" fill="#ff3d9a"/>
+    <rect x="20.6" y="2.5" width="3.4" height="6" rx="1.4" fill="#ff3d9a"/>
+    <path d="M16 5 L28 11 L16 17 L4 11 Z" fill="#c084fc"/>
+    <path d="M4 11 L16 17 L16 29 L4 23 Z" fill="#7c3aed"/>
+    <path d="M28 11 L16 17 L16 29 L28 23 Z" fill="#a855f7"/>
+    <circle cx="20" cy="21" r="1.7" fill="#fff"/>
+    <circle cx="24" cy="19.2" r="1.7" fill="#fff"/>
+    <circle cx="20.4" cy="21.3" r=".8" fill="#1a1030"/>
+    <circle cx="24.4" cy="19.5" r=".8" fill="#1a1030"/>
+    <circle cx="9.8" cy="18.5" r="1.1" fill="#39ff14"/>
+  </g>
+
+  <!-- wordmark -->
+  <text x="104" y="58" class="wm"><tspan fill="#a855f7">VOXL</tspan><tspan fill="#1a1030">PETS</tspan><tspan fill="#ff3d9a">.</tspan></text>
+  <text x="106" y="84" class="tk" fill="#7c3aed">AI&#160;PET&#160;&#183;&#160;VOXEL&#160;WORLD</text>
+</svg>

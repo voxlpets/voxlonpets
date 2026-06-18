@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>VOXLPETS — Voxel World</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+<meta name="description" content="Explore the VOXLPETS voxel city with your AI pet — run missions and battle other trainers. $VOXL." />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VOXLPETS" />
+<meta property="og:title" content="VOXLPETS — Voxel World" />
+<meta property="og:description" content="Explore the VOXLPETS voxel city with your AI pet — run missions and battle other trainers. $VOXL." />
+<meta property="og:url" content="https://voxlpets.xyz/world.html" />
+<meta property="og:image" content="https://voxlpets.xyz/assets/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@voxlpets" />
+<meta name="twitter:image" content="https://voxlpets.xyz/assets/og-image.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Jersey+25&family=Press+Start+2P&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/world.css?v=4" />
+</head>
+<body>
+<canvas id="world"></canvas>
+
+<!-- TOP BAR -->
+<header class="overlay w-top">
+  <a class="w-home" href="index.html"><svg class="w-logo" viewBox="0 0 32 32" aria-hidden="true"><rect x="8" y="2.5" width="3.4" height="6" rx="1.4" fill="#ff3d9a"/><rect x="20.6" y="2.5" width="3.4" height="6" rx="1.4" fill="#ff3d9a"/><path d="M16 5 L28 11 L16 17 L4 11 Z" fill="#c084fc"/><path d="M4 11 L16 17 L16 29 L4 23 Z" fill="#7c3aed"/><path d="M28 11 L16 17 L16 29 L28 23 Z" fill="#a855f7"/><circle cx="20" cy="21" r="1.7" fill="#fff"/><circle cx="24" cy="19.2" r="1.7" fill="#fff"/></svg>&lsaquo; VOXLPETS</a>
+  <div class="w-petcard">
+    <canvas id="petMini" width="120" height="120"></canvas>
+    <div>
+      <div class="w-petname" id="hudName">Pixel</div>
+      <div class="w-petmeta">&ldquo;<span id="hudNick">Pix</span>&rdquo; &middot; <span id="hudPersona">CHEERFUL</span> &middot; <span class="hud-tier" id="hudTier">HATCHLING</span></div>
+      <div class="w-bar"><span id="hudXp"></span></div>
+      <div class="w-stats">
+        <span>LVL <b id="hudLvl">1</b></span>
+        <span>&#9733; <b id="hudXpNum">0</b></span>
+        <span>&#9830; <b id="hudCoin">0</b> pts</span>
+      </div>
+      <div class="w-care">
+        <span class="cb" title="Hunger">&#127830;<i class="cbar"><b id="hudHunger"></b></i> <em id="hudHungerPct">100</em></span>
+        <span class="cb" title="Mood">&#10084;&#65039;<i class="cbar mood"><b id="hudMood"></b></i> <em id="hudMoodPct">100</em></span>
+      </div>
+      <div class="w-owner">&#9876; TRAINER &middot; <b id="hudOwner">You</b></div>
+    </div>
+  </div>
+  <div class="w-actions">
+    <button class="w-abtn" id="feedBtn">&#127830; FEED</button>
+    <button class="w-abtn" id="fashionBtn">&#128087; FASHION</button>
+    <button class="w-abtn" id="guideBtn">&#10067; GUIDE</button>
+    <button class="w-abtn" id="shopBtn">&#128717; SHOP</button>
+  </div>
+</header>
+
+<!-- MISSION TRACKER -->
+<section class="overlay w-mission">
+  <div class="wm-head">&#9678; CURRENT MISSION &mdash; <span id="mCount">0/5</span></div>
+  <div class="wm-title" id="mTitle">Loading...</div>
+  <div class="wm-desc" id="mDesc"></div>
+  <div class="wm-hint" id="mHint"></div>
+  <div class="wm-progress">REWARD <b id="mReward">+0 &#9830;</b></div>
+</section>
+
+<!-- CHAT -->
+<aside class="overlay w-chat" id="chatPanel">
+  <div class="wc-head"><span class="wc-dot"></span> CHAT &mdash; <b id="chatName">Pixel</b> <span class="wc-badge">AI</span><button class="wc-toggle" id="chatToggle" aria-label="Hide chat" title="Hide / show chat">&#8211;</button></div>
+  <div class="wc-log" id="chatLog"></div>
+  <form class="wc-input" id="chatForm">
+    <input id="chatField" placeholder="Chat with your pet..." autocomplete="off" />
+    <button type="submit">SEND</button>
+  </form>
+</aside>
+
+<!-- HINT + MINIMAP -->
+<div class="overlay w-hint">WASD / &#8592;&#8593;&#8594;&#8595; move &middot; E battle &middot; B shop &middot; tap <b>&#10067; GUIDE</b> for help</div>
+<canvas id="minimap" class="overlay w-minimap" width="156" height="156"></canvas>
+
+<!-- CAMERA CONTROLS -->
+<div class="overlay w-cam" id="camCtl">
+  <div class="cam-row">
+    <button id="camRotL" title="Rotate left">&#8635;</button>
+    <button id="camReset" title="Reset view">&#9678;</button>
+    <button id="camRotR" title="Rotate right">&#8634;</button>
+  </div>
+  <div class="cam-row">
+    <button id="camOut" title="Zoom out">&#8722;</button>
+    <button id="camIn" title="Zoom in">+</button>
+  </div>
+</div>
+
+<!-- interact prompt -->
+<div class="overlay w-prompt" id="prompt"></div>
+
+<!-- bubble + toast -->
+<div class="w-bubble" id="bubble"></div>
+<div class="w-toast" id="toast"></div>
+
+<!-- PET BATTLE overlay -->
+<div class="battle" id="battle">
+  <div class="battle-box">
+    <div class="b-head">&#9876; PET BATTLE</div>
+    <div class="b-arena">
+      <div class="b-side">
+        <canvas id="bYou" width="150" height="150"></canvas>
+        <div class="b-name" id="bYouName">You</div>
+        <div class="b-hpbar"><span id="bYouHp"></span></div>
+        <div class="b-hptxt">HP <b id="bYouHpTxt">0</b></div>
+      </div>
+      <div class="b-vs">VS</div>
+      <div class="b-side">
+        <canvas id="bFoe" width="150" height="150"></canvas>
+        <div class="b-name" id="bFoeName">Foe</div>
+        <div class="b-hpbar foe"><span id="bFoeHp"></span></div>
+        <div class="b-hptxt">HP <b id="bFoeHpTxt">0</b></div>
+      </div>
+    </div>
+    <div class="b-log" id="bLog"></div>
+    <div class="b-actions" id="bActions">
+      <button data-move="strike">STRIKE</button>
+      <button data-move="special">SPECIAL</button>
+      <button data-move="ultimate">&#9889; ULTIMATE</button>
+      <button data-move="guard">GUARD</button>
+    </div>
+    <button class="b-close" id="bClose">CONTINUE &rsaquo;</button>
+  </div>
+</div>
+
+<!-- PET SHOP overlay -->
+<div class="shop" id="shop">
+  <div class="shop-box">
+    <div class="shop-head">
+      <span class="sh-title">&#128717; PET SHOP</span>
+      <span class="sh-bal">&#9830; <b id="shopBal">0</b> pts</span>
+      <button class="shop-x" id="shopClose" aria-label="Close">&#10005;</button>
+    </div>
+    <div class="shop-sub">Spend points on <b id="shopPet">your pet</b>. Earn points from missions &amp; pet wars &mdash; redeem the rest for <b>$VOXL</b> at launch.</div>
+    <div class="shop-tabs">
+      <button class="shop-tab on" id="tabAcc">&#128087; ACCESSORIES</button>
+      <button class="shop-tab" id="tabPow">&#9876; POWER-UPS</button>
+    </div>
+    <div class="shop-grid" id="shopGrid"></div>
+    <div class="shop-foot">
+      <span class="sf-note">&#128142; <b id="shopRedeem">0</b> points = your future <b>$VOXL</b> allocation</span>
+      <button class="btn-redeem" id="btnRedeem">REDEEM AT LAUNCH</button>
+    </div>
+  </div>
+</div>
+
+<!-- ENTER-WORLD GATE -->
+<div class="w-gate" id="gate">
+  <div class="gate-box">
+    <svg class="gate-logo" viewBox="0 0 32 32" aria-hidden="true"><rect x="8" y="2.5" width="3.4" height="6" rx="1.4" fill="#ff3d9a"/><rect x="20.6" y="2.5" width="3.4" height="6" rx="1.4" fill="#ff3d9a"/><path d="M16 5 L28 11 L16 17 L4 11 Z" fill="#c084fc"/><path d="M4 11 L16 17 L16 29 L4 23 Z" fill="#7c3aed"/><path d="M28 11 L16 17 L16 29 L28 23 Z" fill="#a855f7"/><circle cx="20" cy="21" r="1.7" fill="#fff"/><circle cx="24" cy="19.2" r="1.7" fill="#fff"/></svg>
+    <h2 class="gate-title">ENTER THE VOXEL WORLD</h2>
+    <p class="gate-text">To explore, you need your own pet and a connected Phantom wallet.</p>
+    <ol class="gate-steps">
+      <li id="gateStep1">&#9312; Create your pet</li>
+      <li id="gateStep2">&#9313; Connect Phantom</li>
+    </ol>
+    <div class="gate-actions">
+      <a class="gate-btn ghost" href="index.html#creator">&#8592; CREATE YOUR PET</a>
+      <button class="gate-btn primary" id="gateConnect"><span class="ph">&#128123;</span> CONNECT PHANTOM</button>
+    </div>
+    <div class="gate-msg" id="gateMsg"></div>
+  </div>
+</div>
+
+<!-- HOW TO PLAY / GUIDE overlay -->
+<div class="guide" id="guide">
+  <div class="guide-box">
+    <div class="guide-head"><span class="g-title">&#10067; HOW TO PLAY</span><button class="guide-x" id="guideClose" aria-label="Close">&#10005;</button></div>
+    <div class="guide-sub">Welcome to <b id="guideOwner">VOXLPETS</b>! Here's everything you and <b id="guidePet">your pet</b> can do.</div>
+    <div class="guide-cols">
+      <div class="guide-col">
+        <h4>&#127918; WHAT YOU CAN DO</h4>
+        <ul class="guide-list">
+          <li><b>&#127999; Move</b> — <b>WASD</b> / arrow keys (roads only). Your pet auto-follows; its name &amp; your name float above you.</li>
+          <li><b>&#127830; Feed &amp; care</b> — your pet gets <b>hungry</b> over time. Tap <b>FEED</b> to fill its hunger &amp; mood. A hungry or sad pet fights weaker, so care for it!</li>
+          <li><b>&#128694; Walk it</b> — roaming the city keeps your pet happy and clears "walk" missions.</li>
+          <li><b>&#9876; Pet wars</b> — walk up to a trainer (pink <b>&#9876;</b> tag) and press <b>E</b>. STRIKE / SPECIAL / GUARD. Win = points + XP.</li>
+          <li><b>&#11088; Level &amp; tiers</b> — XP from missions, coins, feeding &amp; wins levels you up. Tiers: Hatchling &rarr; Rookie &rarr; Adept &rarr; Champion &rarr; Legend. Your pet grows bigger &amp; stronger each level.</li>
+          <li><b>&#129689; Points</b> — collect glowing coins (+5) and finish missions to earn points.</li>
+          <li><b>&#128717; Shop</b> — press <b>B</b> or tap <b>SHOP</b>. Two tabs: <b>Accessories</b> (capes, crowns, wings&hellip;) and <b>Power-Ups</b> (upgrade Attack, HP &amp; Crit for pet wars).</li>
+          <li><b>&#128087; Fashion show</b> — tap <b>FASHION</b> to strut the runway. Judges score your style (accessories + tier + mood); place 1st for big points.</li>
+          <li><b>&#128247; Camera</b> — <b>drag</b> the world to rotate 360°, use <b>+ / &minus;</b> (or scroll/pinch) to zoom, &#9678; to reset. See your city from every side.</li>
+          <li><b>&#128172; Chat</b> — talk to your pet; tap <b>&#8211;</b> to hide the panel. (Global &amp; player chat coming soon.)</li>
+          <li><b>&#128142; $VOXL</b> — your points = your future <b>$VOXL</b> allocation, redeemable at token launch.</li>
+        </ul>
+      </div>
+      <div class="guide-col">
+        <h4>&#127919; MISSIONS (<span id="guideMcount">18</span>)</h4>
+        <ol class="guide-missions" id="guideMissions"></ol>
+      </div>
+    </div>
+    <button class="guide-start" id="guideStart">LET'S PLAY &rsaquo;</button>
+  </div>
+</div>
+
+<!-- FASHION CONTEST overlay -->
+<div class="fashion" id="fashion">
+  <div class="fashion-box">
+    <div class="fashion-head"><span class="f-title">&#128087; FASHION SHOW</span><button class="fashion-x" id="fashionClose" aria-label="Close">&#10005;</button></div>
+    <div class="fashion-sub">Strut <b id="fashionPet">your pet</b> down the runway! Judges score your style &mdash; more accessories, higher tier &amp; happy mood = higher score.</div>
+    <div class="fashion-stage">
+      <canvas id="fashionCat" width="240" height="240"></canvas>
+      <div class="f-meta">
+        <div class="f-score">STYLE <b id="fScore">0</b><span>/100</span></div>
+        <div class="f-judges" id="fJudges"></div>
+        <ol class="f-podium" id="fPodium"></ol>
+        <div class="f-result" id="fResult"></div>
+      </div>
+    </div>
+    <button class="f-go" id="fashionGo">&#9658; WALK THE RUNWAY</button>
+  </div>
+</div>
+
+<script src="assets/pets.js?v=4"></script>
+<script src="assets/world.js?v=4"></script>
+</body>
+</html>

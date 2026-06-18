@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 500" width="1500" height="500" role="img" aria-label="VOXLPETS X header">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#140b26"/><stop offset="1" stop-color="#0a0714"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.74" cy="0.22" r="0.7">
+      <stop offset="0" stop-color="#a855f7" stop-opacity="0.38"/><stop offset="1" stop-color="#a855f7" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="title" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#c084fc"/><stop offset="0.55" stop-color="#a855f7"/><stop offset="1" stop-color="#ff3d9a"/>
+    </linearGradient>
+    <style>@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&amp;display=swap');.t{font-family:'Press Start 2P','Courier New',monospace}</style>
+  </defs>
+
+  <rect width="1500" height="500" fill="url(#bg)"/>
+  <rect width="1500" height="500" fill="url(#glow)"/>
+  <rect x="0" y="0" width="7" height="500" fill="#39ff14"/>
+
+  <!-- kicker with mark -->
+  <g transform="translate(92,86) scale(1.7)">
+    <rect x="8" y="2.5" width="3.4" height="6" rx="1.4" fill="#ff3d9a"/><rect x="20.6" y="2.5" width="3.4" height="6" rx="1.4" fill="#ff3d9a"/>
+    <path d="M16 5 L28 11 L16 17 L4 11 Z" fill="#c084fc"/><path d="M4 11 L16 17 L16 29 L4 23 Z" fill="#7c3aed"/><path d="M28 11 L16 17 L16 29 L28 23 Z" fill="#a855f7"/>
+    <circle cx="20" cy="21" r="1.7" fill="#fff"/><circle cx="24" cy="19.2" r="1.7" fill="#fff"/><circle cx="20.4" cy="21.3" r=".8" fill="#1a1030"/><circle cx="24.4" cy="19.5" r=".8" fill="#1a1030"/><circle cx="9.8" cy="18.5" r="1.1" fill="#39ff14"/>
+  </g>
+  <text x="152" y="116" class="t" font-size="14" fill="#c084fc">AI COMPANION &#183; LIVE VOXEL WORLD</text>
+
+  <!-- title + tagline -->
+  <text x="90" y="262" class="t" font-size="78" fill="url(#title)">VOXLPETS</text>
+  <text x="94" y="318" class="t" font-size="19" fill="#e7defb">RAISE YOUR AI PET IN A VOXEL WORLD</text>
+  <text x="94" y="360" class="t" font-size="15" fill="#b6a7dd">Pick a voxel pet &#183; give it a persona &#183; chat &amp; battle.</text>
+
+  <!-- socials -->
+  <g class="t" font-size="15" fill="#9b6bdf">
+    <text x="94" y="430">x.com/voxlpets</text><text x="430" y="430">t.me/voxelpets</text><text x="760" y="430">github.com/voxlpets</text>
+  </g>
+
+  <!-- right hero voxel pet -->
+  <g transform="translate(1090,120) scale(8.4)">
+    <rect x="8" y="2.5" width="3.4" height="6" rx="1.4" fill="#ff3d9a"/>
+    <rect x="20.6" y="2.5" width="3.4" height="6" rx="1.4" fill="#ff3d9a"/>
+    <path d="M16 5 L28 11 L16 17 L4 11 Z" fill="#c084fc"/>
+    <path d="M4 11 L16 17 L16 29 L4 23 Z" fill="#7c3aed"/>
+    <path d="M28 11 L16 17 L16 29 L28 23 Z" fill="#a855f7"/>
+    <circle cx="20" cy="21" r="1.7" fill="#fff"/><circle cx="24" cy="19.2" r="1.7" fill="#fff"/>
+    <circle cx="20.4" cy="21.3" r=".8" fill="#1a1030"/><circle cx="24.4" cy="19.5" r=".8" fill="#1a1030"/>
+    <circle cx="9.8" cy="18.5" r="1.1" fill="#39ff14"/>
+  </g>
+
+  <!-- floating cubes -->
+  <g opacity="0.9">
+    <polygon points="1000,150 1030,165 1000,180 970,165" fill="#c084fc"/>
+    <polygon points="970,165 1000,180 1000,210 970,195" fill="#7c3aed"/>
+    <polygon points="1030,165 1000,180 1000,210 1030,195" fill="#a855f7"/>
+  </g>
+  <g opacity="0.9">
+    <polygon points="1410,200 1434,212 1410,224 1386,212" fill="#ff79c6"/>
+    <polygon points="1386,212 1410,224 1410,248 1386,236" fill="#d12d80"/>
+    <polygon points="1434,212 1410,224 1410,248 1434,236" fill="#ff3d9a"/>
+  </g>
+  <g opacity="0.9">
+    <polygon points="1420,360 1440,370 1420,380 1400,370" fill="#9bffb0"/>
+    <polygon points="1400,370 1420,380 1420,400 1400,390" fill="#1f9e3a"/>
+    <polygon points="1440,370 1420,380 1420,400 1440,390" fill="#39ff14"/>
+  </g>
+</svg>
